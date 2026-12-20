@@ -8,27 +8,26 @@
 - Visual Studio 2022 o Build Tools con **Desarrollo para el escritorio con C++** y Windows SDK.
 - LLVM con `libclang.dll` y sus cabeceras para generar los enlaces de PaddleOCR. Si LLVM está en otra ubicación, define `LIBCLANG_PATH` con la carpeta que contiene la DLL.
 
-Desde PowerShell, en la raíz del repositorio, ejecuta lo siguiente.
+Abre **Developer PowerShell para Visual Studio** en la raíz del repositorio. Si instalaste LLVM en otra carpeta, ajusta la primera línea.
 
 ```powershell
-.\compilar.bat test
+$env:LIBCLANG_PATH = "$env:ProgramFiles\LLVM\bin"
+$headers = & "$env:LIBCLANG_PATH\clang.exe" -print-resource-dir
+$env:BINDGEN_EXTRA_CLANG_ARGS = "-isystem `"$headers/include`""
+cargo build --release --locked --bins
 ```
 
-El script prepara el entorno de Visual Studio, ejecuta las pruebas y genera `dist\Lasda-Rust.exe` y `dist\lasda-oneocr.exe`. Si existe una carpeta local `models`, también la copia. Usa `.\compilar.bat` para compilar sin las pruebas.
+Cargo genera `target\release\lasda-rust.exe` y `target\release\lasda-oneocr.exe`. El archivo `build.rs` incorpora el ícono al ejecutable de Windows. Para probar la aplicación, copia ambos ejecutables a una carpeta con los modelos y las bibliotecas del paquete de Windows.
 
-<details>
-<summary>Comandos individuales en una consola de desarrollo de Visual Studio</summary>
+### Comprobaciones opcionales
 
 ```powershell
 cargo check --locked --all-targets
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --bin lasda-rust
-cargo build --release --locked --bins
 ```
 
-Cargo deja los binarios en `target\release`. Algunas pruebas de inferencia requieren archivos de modelos locales. El script de compilación prepara las rutas de LLVM para la consola que utiliza.
-
-</details>
+Algunas pruebas de inferencia requieren archivos de modelos locales.
 
 ## Archivos de ejecución
 
