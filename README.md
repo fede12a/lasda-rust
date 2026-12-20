@@ -1,84 +1,73 @@
-![Lasda Cleaner · Manga, manhwa y cómic](docs/lasda.svg)
+![Lasda Cleaner · Manga, manhwa and comics](docs/lasda.svg)
 
 <div align="center">
 
-**Windows x64** · **Rust** · **4 motores locales** · **2 proveedores remotos** · **ES · EN · PT-BR**
+**Windows x64** · **Rust** · **English / Español / Português**
 
-[Descargas](https://github.com/fede12a/lasda-rust/releases) · [Primer lote](#primer-lote) · [Detectores](#detectores) · [Guía de uso](docs/guia.md) · [Compilación y modelos](docs/compilar.md) · [Créditos](CREDITOS.md)
+[Download](https://github.com/fede12a/lasda-rust/releases) · [User guide](docs/guide.md) · [Build from source](docs/build.md) · [Credits](CREDITS.md)
 
 </div>
 
 # Lasda Cleaner
 
-Lasda es un port parcial de [PanelCleaner](https://github.com/VoxelCubes/PanelCleaner), de VoxelCubes y sus colaboradores, para Windows en Rust.
+Lasda is a partial Rust port of [PanelCleaner](https://github.com/VoxelCubes/PanelCleaner) by VoxelCubes and contributors. It extracts dialogue from comics, lets you edit the reading order, and prepares clean pages for lettering.
 
-Extrae los diálogos de un capítulo, corrige el orden de los globos y exporta la transcripción en TXT o CSV. Si vas a rotular las páginas, también puedes guardar la imagen limpia, el texto aislado y la máscara por separado.
+**New to Lasda?** Download the **Windows** ZIP from [Releases](https://github.com/fede12a/lasda-rust/releases), extract the entire folder, and run `Lasda-Rust.exe`. Keep the models and DLLs alongside the executable. Local OCR works without an API key.
 
-Puedes trabajar en tu equipo sin claves de API con los modelos locales instalados.
+## Your first chapter
 
-> [!IMPORTANT]
-> Para instalar Lasda, descarga el paquete **Windows x64** en [Releases](https://github.com/fede12a/lasda-rust/releases). Si ya tienes el paquete de Windows, descomprímelo completo y abre `Lasda-Rust.exe`. Si clonaste el repositorio, sigue la [guía de compilación y modelos](docs/compilar.md).
+1. Choose **File → Add Folder**. Pages are sorted numerically, so `2.jpg` comes before `10.jpg`.
+2. Under **Profile → Text Detector**, pick a detector and an OCR engine. Try MangaOCR for Japanese manga.
+3. Under **Profile → Preprocessor**, set the reading order and furigana options. Save the profile to reuse it.
+4. Select **OCR** and click **Start**. In Review, correct the text, move boxes up or down, and remove duplicates.
+5. Click **Finish** to put the revised text in the main window. Enable **Save Output** before starting if you want a TXT or CSV save dialog at the end.
 
-## Primer lote
+To check one page before running the whole chapter, choose **File → Detect Text Locally**.
 
-1. En **Archivo → Agregar carpeta**, elige el capítulo. Las páginas se ordenan por número, incluso si se llaman `1.jpg`, `2.jpg` y `10.jpg`.
-2. En **Perfil → Detector de texto**, elige el detector y el motor de OCR. Para empezar con manga japonés, prueba **MangaOCR**.
-3. En **Perfil → Preprocesador**, selecciona el orden de lectura y decide si quieres incluir furigana. Guarda el perfil para reutilizarlo.
-4. Selecciona **OCR** y pulsa **Iniciar**. En la revisión puedes corregir el texto, mover globos, agregar recuadros y eliminar duplicados.
-5. Pulsa **Finalizar**. El panel principal muestra el texto revisado. Si activaste **Guardar resultado**, se abrirá el diálogo para elegir dónde guardar el archivo.
+## Text detection
 
-¿Solo quieres comprobar la detección? Usa **Archivo → Detectar texto localmente** antes de procesar todo el capítulo.
-
-## Detectores
-
-| Opción del perfil | Qué hace |
+| Profile setting | What it does |
 | --- | --- |
-| **CTD** | Detector clásico y opción predeterminada. Localiza el texto y genera una máscara. |
-| **Comic Text Segmenter** | Usa YOLOv8m para localizar y segmentar el texto. |
-| **Comic Text Segmenter + YOLO11n** | Añade el contorno de los globos y busca divisiones entre dos o tres grupos de texto. |
+| **CTD** | Finds text boxes and generates a mask. This is the default. |
+| **Comic Text Segmenter** | Uses YOLOv8m to locate and segment text. |
+| **Comic Text Segmenter + YOLO11n** | Adds balloon outlines and separates two or three adjacent text groups when the shape supports a split. |
 
-En la vista previa del modo combinado, **rojo** indica los recuadros de texto y **azul** marca los contornos de los globos. La portada ilustra el orden de lectura de manga.
+In the combined preview, **red** outlines mark text and **blue** outlines mark balloon regions. The splitter needs distinct text groups. If the detector returns one box for two speakers, [split the dialogue in Review](docs/guide.md#fix-a-merged-balloon).
 
-El separador necesita que el detector encuentre grupos de texto distintos. Si todo el diálogo llega en un único recuadro, puede quedar unido. [Cómo corregir un globo doble](docs/guia.md#corregir-un-globo-doble).
+## OCR engines
 
-## Elige el motor de OCR
-
-| Motor | Procesamiento | Qué necesitas |
+| Engine | Runs on | Requirements |
 | --- | --- | --- |
-| MangaOCR | Local | Modelos de reconocimiento para japonés |
-| PaddleOCR | Local | Modelos de detección y reconocimiento, más el diccionario |
-| Hayai OCR v2.5 Nova | Local, CPU | Pesos y archivos de configuración de Hayai |
-| OneOCR | Local, Windows | Aplicación auxiliar y runtime compatible de Windows |
-| Gemini o Z.AI | Remoto | Una clave y un modelo con visión del proveedor elegido |
+| MangaOCR | Your PC | Japanese recognition models |
+| PaddleOCR | Your PC | Detection and recognition models plus a character dictionary |
+| Hayai OCR v2.5 Nova | CPU | Hayai weights, configuration and tokenizer |
+| OneOCR | Windows | Companion executable and a compatible OneOCR runtime |
+| Gemini or Z.AI | Provider servers | API key and a vision model |
 
-**El orden de las páginas, el de los globos y el del texto dentro de cada globo son independientes.** ReaderNet puede reordenar los recuadros de una página de manga. Si el OCR invierte dos columnas dentro del mismo recuadro, revisa la transcripción de ese globo.
+ReaderNet can change the order of boxes across a manga page. If a line inside one box is reversed, correct that box in Review. Reordering boxes cannot change the text inside them.
 
-## Limpieza
+## Cleaning
 
-Elige una carpeta de destino y activa las salidas que necesites. Por ejemplo, si seleccionas Descargas y las tres opciones, Lasda genera esta estructura.
+Select **Cleaning** and choose the outputs you need. Lasda keeps the original files and creates only the selected subfolders inside the destination.
 
 ```text
-Descargas/
-└── cleaned/
-    ├── clean/                Imágenes limpias
-    ├── isolated/             Texto aislado en PNG
-    ├── mask/                 Máscaras con transparencia
-    └── cleaning-report.txt   Informe del lote
+cleaned/
+├── clean/                Pages ready for lettering
+├── isolated/             Extracted text as PNG
+├── mask/                 Masks with transparency
+└── cleaning-report.txt   Processing report
 ```
 
-Solo se crean las subcarpetas seleccionadas. Los originales se conservan. [Revisar la limpieza y elegir formatos](docs/guia.md#limpieza).
+## Help
 
-## Si algo falla
+- [Resume an interrupted batch](docs/guide.md#resume-a-batch)
+- [Set up models and GPU support](docs/build.md#runtime-files)
+- [Report a problem](https://github.com/fede12a/lasda-rust/issues/new/choose)
 
-- **Faltan páginas** · [Recupera el lote](docs/guia.md#recuperar-un-lote) sin repetir las páginas terminadas.
-- **No aparece un motor** · [Comprueba sus archivos o configura la API](docs/compilar.md#archivos-de-ejecución).
-- **El OCR tarda demasiado** · [Revisa la aceleración y el registro](docs/compilar.md#aceleración).
-- **Quieres reportar un problema** · [Abre un informe](https://github.com/fede12a/lasda-rust/issues/new/choose) con el motor, el detector y los pasos para reproducirlo.
+Remote OCR sends images or crops to the selected provider. Optional Cloudflare reconstruction also sends crops. Read the [privacy notes](docs/guide.md#privacy) before sharing logs or checkpoints.
 
-## Créditos y privacidad
+## Acknowledgments
 
-Los motores remotos envían imágenes o recortes al proveedor configurado. La reconstrucción opcional con Cloudflare también envía recortes. Antes de compartir archivos, revisa [qué datos conserva Lasda](docs/guia.md#privacidad).
+Thanks to the [PanelCleaner team](https://github.com/VoxelCubes/PanelCleaner) for the original project and to the [authors of the models, libraries and tools](CREDITS.md) behind Lasda.
 
-Gracias al equipo de [PanelCleaner](https://github.com/VoxelCubes/PanelCleaner) por el proyecto original y a quienes mantienen los [modelos, herramientas y bibliotecas que usa Lasda](CREDITOS.md).
-
-Código bajo [GPL-3.0](LICENSE). Consulta los [créditos y avisos](NOTICE.txt) y las [condiciones del modelo YOLO11n](YOLO11n.txt) antes de redistribuir los pesos.
+Lasda is licensed under [GPL-3.0](LICENSE). Third-party components retain their own licenses. See [NOTICE.txt](NOTICE.txt) and the [YOLO11n model notice](YOLO11n.txt) before redistributing model weights.

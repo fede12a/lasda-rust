@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 310" width="1120" height="310" role="img" aria-labelledby="title desc">
   <title id="title">Lasda Cleaner</title>
-  <desc id="desc">Dos globos de manga numerados de derecha a izquierda, con recuadros de detección alrededor de cada frase.</desc>
+  <desc id="desc">Two manga balloons numbered from right to left, with text detection boxes around each phrase.</desc>
   <defs>
     <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
       <circle cx="4" cy="4" r="1.8" fill="#101521"/>
@@ -22,7 +22,7 @@
       <path d="M679 210C654 125 805 83 864 146C929 214 831 279 759 261L708 287L724 252Q689 241 679 210Z"/>
     </g>
     <g fill="#101521" font-family="Arial, sans-serif" font-size="29" font-weight="900" font-style="italic" text-anchor="middle">
-      <text x="957" y="111">¿LISTO?</text><text x="781" y="202">¡VAMOS!</text>
+      <text x="957" y="111">READY?</text><text x="781" y="202">LET’S GO!</text>
     </g>
     <g fill="none" stroke="#00765e" stroke-width="3"><rect x="884" y="77" width="146" height="47"/><rect x="708" y="168" width="146" height="47"/></g>
     <path fill="#00765e" d="M884 49h29v29h-29zM708 140h29v29h-29z"/>
@@ -32,5 +32,5 @@
     <text fill="#fffaf0" x="16" y="141" font-size="128" letter-spacing="-5" stroke="#fffaf0" stroke-width="3">LASDA</text>
     <text fill="#64ebc3" x="28" y="225" font-size="84" letter-spacing="3" stroke="#64ebc3" stroke-width="2">CLEANER</text>
   </g>
-  <text x="60" y="271" fill="#fffaf0" font-family="monospace" font-weight="bold" font-size="17" letter-spacing="3">MANGA  /  MANHWA  /  CÓMIC</text>
+  <text x="60" y="271" fill="#fffaf0" font-family="monospace" font-weight="bold" font-size="17" letter-spacing="3">MANGA  /  MANHWA  /  COMICS</text>
 </svg>

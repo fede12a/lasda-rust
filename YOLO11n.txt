@@ -1,7 +1,5 @@
 Lasda Cleaner Rust - Comic Text Segmenter + YOLO11n
-Perfil > Detector de texto > Comic Text Segmenter + YOLO11n. Guarda el perfil e inicia un lote nuevo.
 Profile > Text Detector > Comic Text Segmenter + YOLO11n. Save and start a new batch.
-Perfil > Detector de texto > Comic Text Segmenter + YOLO11n. Salve e inicie um novo lote.
 
 Requires models/comic-text-segmenter.onnx and models/yolo11n-bubbles.onnx.
 Cyan contours show balloon regions in the detection preview. Red boxes show text.

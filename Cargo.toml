@@ -33,6 +33,7 @@ windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Securit
 
 [build-dependencies]
 embed-resource = "3.0"
+image = { version = "0.25", default-features = false, features = ["ico", "png"] }
 
 [profile.release]
 lto = "thin"

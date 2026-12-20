@@ -1707,9 +1707,8 @@ fn detector_device_reporter(sender: &mpsc::Sender<Event>, ctx: &egui::Context) -
 fn app_icon() -> std::sync::Arc<egui::IconData> {
     static ICON: std::sync::OnceLock<std::sync::Arc<egui::IconData>> = std::sync::OnceLock::new();
     ICON.get_or_init(|| {
-        let image = image::load_from_memory(include_bytes!("../assets/tamt.png"))
+        let image = image::load_from_memory(include_bytes!(concat!(env!("OUT_DIR"), "/lasda.png")))
             .expect("invalid built-in logo")
-            .thumbnail(256, 256)
             .into_rgba8();
         let (width, height) = image.dimensions();
         std::sync::Arc::new(egui::IconData {

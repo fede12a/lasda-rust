@@ -1,10 +1,19 @@
-Port Rust derivado de PanelCleaner / Lasda Cleaner. Distribucion de codigo derivado bajo GPL-3.0; consultar LICENSE. Los textos de perfiles y el preprocesamiento CTD se basan en el proyecto original. Comic Text Detector: https://github.com/zyddnys/manga-image-translator/releases/download/beta-0.3/comictextdetector.pt.onnx ; SHA256: 1a86ace74961413cbd650002e7bb4dcec4980ffa21b2f19b86933372071d718f. Dependencias Rust: consultar Cargo.lock y sus licencias respectivas.
+Lasda Cleaner Rust is derived from PanelCleaner by VoxelCubes and contributors (https://github.com/VoxelCubes/PanelCleaner). See LICENSE for GPL-3.0 terms. The profile text and CTD preprocessing are based on the original project. See CREDITS.md for authors and third-party projects.
 
-Referencia de arquitectura MangaOCR: https://github.com/l0wgear/manga-ocr, revision b408180750f4ba7b2c25381f0a9f0170d9bf809f, Apache-2.0 (LICENSE-manga-ocr-reference.txt). Implementacion de inferencia propia con tract; no usa ort, Python ni el ejecutable de ese repositorio.
-Pesos: https://huggingface.co/l0wgear/manga-ocr-2025-onnx, revision e8b27bbd3f424fe3877e0bda704d6a920e4f0a33. Autores y procedencia: consultar models/manga-ocr/README.md. Encoder SHA256 f87668ae0f62d6f032dac6b213e8c0fea84cd15895ac8cab624cc9a2f49d4a27; decoder SHA256 6b1fb216d542c4b2a4fa5b9d7ae3522081eb85fb959d2cecd28055af956a8a5e.
+Comic Text Detector: https://github.com/zyddnys/manga-image-translator/releases/download/beta-0.3/comictextdetector.pt.onnx
+SHA256 1a86ace74961413cbd650002e7bb4dcec4980ffa21b2f19b86933372071d718f
 
-OCR local adicional: ocr-rs 2.4.1 (https://github.com/zibo-chen/ocr-rs), Apache-2.0; PaddleOCR v5 mobile FP16 y diccionario proceden de models/ del mismo repositorio. MNN (https://github.com/alibaba/MNN), Apache-2.0, enlazado estaticamente. Este motor adicional contiene C++ nativo. Ver LICENSE-ocr-rs.txt, LICENSE-MNN.txt, LICENSE-PaddleOCR.txt y models/paddle-ocr/SOURCES.json.
-MNN precompilado: zibo-chen/MNN-Prebuilds, dev, mnn-dev-windows-x86_64.zip; MNN.lib SHA256 C7A111523348F9AF6C4FEF5D0F9E0235CBA0C2E439597FB5867F9B7506CA18A2. El enlace MSVC avisa LNK4098 por mezcla de bibliotecas CRT del precompilado; las pruebas locales de inferencia verifican este binario.
+MangaOCR architecture reference: https://github.com/l0wgear/manga-ocr at b408180750f4ba7b2c25381f0a9f0170d9bf809f. See LICENSE-manga-ocr-reference.txt (Apache-2.0).
+Weights: https://huggingface.co/l0wgear/manga-ocr-2025-onnx at e8b27bbd3f424fe3877e0bda704d6a920e4f0a33.
+Encoder SHA256 f87668ae0f62d6f032dac6b213e8c0fea84cd15895ac8cab624cc9a2f49d4a27
+Decoder SHA256 6b1fb216d542c4b2a4fa5b9d7ae3522081eb85fb959d2cecd28055af956a8a5e
 
-Comic Text Segmenter: ogkalu, Apache-2.0 (LICENSE-Comic-Text-Segmenter.txt). Modelo original: https://huggingface.co/ogkalu/comic-text-segmenter-yolov8m . Conversion ONNX por Tinigon: https://huggingface.co/Tinigon/comic-text-segmenter-onnx , revision a4c985f. SHA256: f8c6bf7bb247ca4cbb6537df33add2cfa886395d02c6f1923918733c2ea96573.
+PaddleOCR v5 mobile FP16 weights and dictionary come from the models directory of ocr-rs 2.4.1 (https://github.com/zibo-chen/ocr-rs). This engine statically links native MNN C++ code (https://github.com/alibaba/MNN). See LICENSE-ocr-rs.txt, LICENSE-MNN.txt, LICENSE-PaddleOCR.txt and models/paddle-ocr/SOURCES.json.
+MNN prebuilt library: zibo-chen/MNN-Prebuilds, dev, mnn-dev-windows-x86_64.zip.
+MNN.lib SHA256 C7A111523348F9AF6C4FEF5D0F9E0235CBA0C2E439597FB5867F9B7506CA18A2
+MSVC can report LNK4098 when linking the prebuilt library with different C runtime settings.
 
+Comic Text Segmenter by ogkalu, Apache-2.0 (LICENSE-Comic-Text-Segmenter.txt).
+Original model: https://huggingface.co/ogkalu/comic-text-segmenter-yolov8m
+ONNX conversion by Tinigon: https://huggingface.co/Tinigon/comic-text-segmenter-onnx at a4c985f.
+SHA256 f8c6bf7bb247ca4cbb6537df33add2cfa886395d02c6f1923918733c2ea96573

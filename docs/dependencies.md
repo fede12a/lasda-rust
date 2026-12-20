@@ -1,10 +1,10 @@
-[← Créditos](../CREDITOS.md)
+[← Credits](../CREDITS.md)
 
-# Dependencias de Rust
+# Rust dependencies
 
-Versiones registradas en [Cargo.lock](../Cargo.lock) y [hayai-ocr/Cargo.lock](../hayai-ocr/Cargo.lock). Se incluyen componentes opcionales y de otras plataformas. Cada versión enlaza a su ficha de crates.io.
+This index covers [Cargo.lock](../Cargo.lock) and [hayai-ocr/Cargo.lock](../hayai-ocr/Cargo.lock), including optional and platform-specific packages. Version links point to crates.io.
 
-| Paquete | Versiones |
+| Package | Versions |
 | --- | --- |
 | ab_glyph | [0.2.32](https://crates.io/crates/ab_glyph/0.2.32) |
 | ab_glyph_rasterizer | [0.1.10](https://crates.io/crates/ab_glyph_rasterizer/0.1.10) |
