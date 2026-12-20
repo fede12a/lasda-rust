@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 310" width="1120" height="310" role="img" aria-labelledby="title desc">
+  <title id="title">Lasda Cleaner</title>
+  <desc id="desc">Dos globos de manga numerados de derecha a izquierda, con recuadros de detección alrededor de cada frase.</desc>
+  <defs>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+      <circle cx="4" cy="4" r="1.8" fill="#101521"/>
+    </pattern>
+    <clipPath id="panel"><path d="M682 0H1120V310H570Z"/></clipPath>
+    <path id="ray" d="M-490 -10L-165 0L-490 7Z"/>
+    <g id="rays"><use href="#ray"/><use href="#ray" transform="rotate(6)"/><use href="#ray" transform="rotate(19)"/><use href="#ray" transform="rotate(22)"/><use href="#ray" transform="rotate(37)"/></g>
+  </defs>
+  <path fill="#101521" d="M0 0H1120V310H0Z"/>
+  <path fill="#64ebc3" d="M656 0H667L555 310H544Z"/>
+  <g clip-path="url(#panel)">
+    <path fill="#64ebc3" d="M560 0H1120V310H560Z"/>
+    <path fill="url(#dots)" opacity=".4" d="M560 0H1120V310H560Z"/>
+    <g transform="translate(857 155)" fill="#101521">
+      <use href="#rays"/><use href="#rays" transform="rotate(45)"/><use href="#rays" transform="rotate(90)"/><use href="#rays" transform="rotate(135)"/><use href="#rays" transform="rotate(180)"/><use href="#rays" transform="rotate(225)"/><use href="#rays" transform="rotate(270)"/><use href="#rays" transform="rotate(315)"/>
+    </g>
+    <g fill="#fffaf0" stroke="#101521" stroke-width="6" stroke-linejoin="round">
+      <path d="M859 134C795 66 922 4 1008 32C1110 64 1071 175 969 177L931 217L937 175Q888 172 859 134Z"/>
+      <path d="M679 210C654 125 805 83 864 146C929 214 831 279 759 261L708 287L724 252Q689 241 679 210Z"/>
+    </g>
+    <g fill="#101521" font-family="Arial, sans-serif" font-size="29" font-weight="900" font-style="italic" text-anchor="middle">
+      <text x="957" y="111">¿LISTO?</text><text x="781" y="202">¡VAMOS!</text>
+    </g>
+    <g fill="none" stroke="#00765e" stroke-width="3"><rect x="884" y="77" width="146" height="47"/><rect x="708" y="168" width="146" height="47"/></g>
+    <path fill="#00765e" d="M884 49h29v29h-29zM708 140h29v29h-29z"/>
+    <g font-family="monospace" font-weight="bold" font-size="21" fill="white"><text x="892" y="71">1</text><text x="716" y="162">2</text></g>
+  </g>
+  <g font-family="Arial, sans-serif" font-weight="900" transform="translate(62 0) skewX(-9)">
+    <text fill="#fffaf0" x="16" y="141" font-size="128" letter-spacing="-5" stroke="#fffaf0" stroke-width="3">LASDA</text>
+    <text fill="#64ebc3" x="28" y="225" font-size="84" letter-spacing="3" stroke="#64ebc3" stroke-width="2">CLEANER</text>
+  </g>
+  <text x="60" y="271" fill="#fffaf0" font-family="monospace" font-weight="bold" font-size="17" letter-spacing="3">MANGA  /  MANHWA  /  CÓMIC</text>
+</svg>
