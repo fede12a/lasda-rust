@@ -4,18 +4,20 @@
 
 **Windows x64** · **Rust** · **4 motores locales** · **2 proveedores remotos** · **ES · EN · PT-BR**
 
-[Primer lote](#primer-lote) · [Detectores](#detectores) · [Guía de uso](docs/guia.md) · [Compilación y modelos](docs/compilar.md) · [Licencia](LICENSE)
+[Descargas](https://github.com/fede12a/lasda-rust/releases) · [Primer lote](#primer-lote) · [Detectores](#detectores) · [Guía de uso](docs/guia.md) · [Compilación y modelos](docs/compilar.md) · [Créditos](CREDITOS.md)
 
 </div>
 
 # Lasda Cleaner
 
+Lasda es un port parcial de [PanelCleaner](https://github.com/VoxelCubes/PanelCleaner), de VoxelCubes y sus colaboradores, para Windows en Rust.
+
 Extrae los diálogos de un capítulo, corrige el orden de los globos y exporta la transcripción en TXT o CSV. Si vas a rotular las páginas, también puedes guardar la imagen limpia, el texto aislado y la máscara por separado.
 
-Lasda es una adaptación parcial de PanelCleaner a Rust. Puedes trabajar en tu equipo sin claves de API con los modelos locales instalados.
+Puedes trabajar en tu equipo sin claves de API con los modelos locales instalados.
 
 > [!IMPORTANT]
-> Este repositorio contiene el **código fuente**. Si ya tienes el paquete de Windows, descomprímelo completo y abre `Lasda-Rust.exe`. Si clonaste el repositorio, sigue la [guía de compilación y modelos](docs/compilar.md).
+> Para instalar Lasda, descarga el paquete **Windows x64** en [Releases](https://github.com/fede12a/lasda-rust/releases). Si ya tienes el paquete de Windows, descomprímelo completo y abre `Lasda-Rust.exe`. Si clonaste el repositorio, sigue la [guía de compilación y modelos](docs/compilar.md).
 
 ## Primer lote
 
@@ -73,8 +75,10 @@ Solo se crean las subcarpetas seleccionadas. Los originales se conservan. [Revis
 - **El OCR tarda demasiado** · [Revisa la aceleración y el registro](docs/compilar.md#aceleración).
 - **Quieres reportar un problema** · [Abre un informe](https://github.com/fede12a/lasda-rust/issues/new/choose) con el motor, el detector y los pasos para reproducirlo.
 
-## Privacidad y licencias
+## Créditos y privacidad
 
 Los motores remotos envían imágenes o recortes al proveedor configurado. La reconstrucción opcional con Cloudflare también envía recortes. Antes de compartir archivos, revisa [qué datos conserva Lasda](docs/guia.md#privacidad).
+
+Gracias al equipo de [PanelCleaner](https://github.com/VoxelCubes/PanelCleaner) por el proyecto original y a quienes mantienen los [modelos, herramientas y bibliotecas que usa Lasda](CREDITOS.md).
 
 Código bajo [GPL-3.0](LICENSE). Consulta los [créditos y avisos](NOTICE.txt) y las [condiciones del modelo YOLO11n](YOLO11n.txt) antes de redistribuir los pesos.
