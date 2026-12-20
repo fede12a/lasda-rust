@@ -1,0 +1,7 @@
+/target/
+/hayai-ocr/target/
+/models/
+*.dll
+*.exe
+*.log
+.env

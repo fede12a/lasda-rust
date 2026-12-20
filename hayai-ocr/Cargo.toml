@@ -1,0 +1,18 @@
+[package]
+name = "hayai-ocr"
+version = "0.1.0"
+edition = "2021"
+description = "Inference-only Rust port of Hayai OCR v2.5 Nova (SigLIP2 NaFlex + DSC projector + GQA decoder) on candle"
+license = "Apache-2.0"
+
+[dependencies]
+anyhow = "1"
+# Pinned to 0.8.3: it is the newest candle that accepts `half = 2.4.1`, which tract-data 0.21
+# (used by MangaOCR in the host application) pins exactly. Newer candle needs half >= 2.5.
+candle-core = "=0.8.3"
+candle-nn = "=0.8.3"
+image = { version = "0.25", default-features = false }
+serde = { version = "1", features = ["derive"] }
+safetensors = "0.4.5"
+serde_json = "1"
+tokenizers = { version = "0.23", default-features = false, features = ["fancy-regex"] }

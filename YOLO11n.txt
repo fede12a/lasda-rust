@@ -1,0 +1,17 @@
+Lasda Cleaner Rust - Comic Text Segmenter + YOLO11n
+Perfil > Detector de texto > Comic Text Segmenter + YOLO11n. Guarda el perfil e inicia un lote nuevo.
+Profile > Text Detector > Comic Text Segmenter + YOLO11n. Save and start a new batch.
+Perfil > Detector de texto > Comic Text Segmenter + YOLO11n. Salve e inicie um novo lote.
+
+Requires models/comic-text-segmenter.onnx and models/yolo11n-bubbles.onnx.
+Cyan contours show balloon regions in the detection preview. Red boxes show text.
+YOLO11n runs on CPU. Without this extra model Lasda keeps the segmenter boxes.
+
+Manga109 speech bubble segmentation by huyvux3005, ONNX export by NeuronCState.
+https://huggingface.co/NeuronCState/manga109-segmentation-bubble-onnx
+best.onnx renamed to yolo11n-bubbles.onnx, weights unchanged.
+SHA256 760146a01c3e9f547bc271751bedacd30ae973bfa043dd7761069be7ae0b1336
+Export metadata: Apache-2.0 (see Apache License text in LICENSE-MNN.txt).
+https://huggingface.co/huyvux3005/manga109-segmentation-bubble
+Upstream metadata: CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+Upstream description mentions Apache-2.0. Verify licensing before commercial use.

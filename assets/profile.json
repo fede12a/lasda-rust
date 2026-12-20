@@ -1,0 +1,317 @@
+[
+  {
+    "name": "General",
+    "fields": [
+      {
+        "label": "Preferred File Type",
+        "value": "",
+        "help": "Preferred file type to save the cleaned image as. If no file type is specified, the original file type will be used."
+      },
+      {
+        "label": "Preferred Mask File Type",
+        "value": ".png",
+        "help": "Preferred file type to save the mask as. Only image formats that allow for transparency are supported."
+      },
+      {
+        "label": "Input Height Lower Target",
+        "value": "1000",
+        "help": "The following are the lower and upper targets for the height of the input image. It is only ever scaled down to fit within the range, preferring whole number factors to minimize the impact on image quality. Images smaller than either target will remain unchanged. You can disable this feature by setting one or both values less than or equal to 0. This is useful for significantly speeding up processing on large images. Also, since other options relying on pixel dimensions depend on size, this will help normalize the results across different image sizes. The image will be scaled down, processed, and then only the mask is scaled back up. Meaning that the cleaned output will still use the original, unscaled image to prevent any loss in quality. Only the height of the image is used to determine the scale factor, preserving the aspect ratio, and ignoring the individual width of an image so that the factor remains consistent if one of the pages is a double page spread. E.g. for a lower target of 1000 and an upper target of 2000, an image with the size 5000x7000 (w, h) pixels will be scaled down by a factor of 4, so that it has the size 1250x1750 pixels during processing."
+      },
+      {
+        "label": "Input Height Upper Target",
+        "value": "3000",
+        "help": ""
+      }
+    ]
+  },
+  {
+    "name": "Text Detector",
+    "fields": [
+      {
+        "label": "Ocr Engine",
+        "value": "auto",
+        "help": "Selects the OCR engine for this profile. Configure local models and remote API keys in Settings."
+      },
+      {
+        "label": "Secondary OCR",
+        "value": "Off",
+        "help": "If Gemini or Z.AI remains unavailable after retrying, use this engine for the current and remaining pages."
+      },
+      {
+        "label": "Detector device",
+        "value": "Auto",
+        "help": "For local OCR batches using the shared text detector, choose the CPU or a GPU detected by Windows. Auto prefers a dedicated GPU, then tries integrated graphics if no dedicated GPU is available. If the selected GPU is unavailable, detection uses the CPU."
+      },
+      {
+        "label": "MangaOCR workers",
+        "value": "Auto",
+        "help": "CPU workers for MangaOCR recognition, including when a GPU handles text detection. Auto uses the available CPU threads. Choose 1 for sequential OCR."
+      },
+      {
+        "label": "Model Path",
+        "value": "",
+        "help": "Path to the text detection model, leave empty to use the built-in model. It is only recommended to override this if the version downloaded automatically is older than the latest release. The path must point directly to the comictextdetector.pt (CUDA) or comictextdetector.pt.onnx (CPU) file. You can download older versions of the model here: https://github.com/zyddnys/manga-image-translator/releases/latest"
+      },
+      {
+        "label": "Concurrent Models",
+        "value": "1",
+        "help": "Number of models to run in parallel. This is useful if you have enough RAM (or VRAM with CUDA) to run multiple models at the same time. This, of course, will increase the speed of the process, but can also crash your computer if you overestimate your hardware. I recommend using 1 model per 2 GB of memory available, or 1 model per 50 images. Note: This is ignored if processing less than 50 files due to the overhead of starting multiple models not being worth it below that. Warning: This may cause program instability, use at your own risk."
+      }
+    ]
+  },
+  {
+    "name": "Preprocessor",
+    "fields": [
+      {
+        "label": "Text Detector Engine",
+        "value": "CTD",
+        "help": "Choose the model that finds text regions for local OCR, detection and cleaning. CTD is the default."
+      },
+      {
+        "label": "Segmenter Model Path",
+        "value": "",
+        "help": "Choose the 1024 px Comic Text Segmenter ONNX file included with Lasda. Leave blank to use the copy next to CTD."
+      },
+      {
+        "label": "Detector Tiles",
+        "value": "Auto",
+        "help": "Auto scans tall manhwa strips in overlapping tiles at original resolution. On enables tiles on large pages of any shape. Off uses one pass. Tiles take longer but can find smaller text."
+      },
+      {
+        "label": "Box Min Size",
+        "value": "400",
+        "help": "Box sizes are given in the total number of pixels, so a box of 200x200 pixels has a size of 200 * 200 = 40000. To see these boxes visualized, use the --show-masks flag when cleaning and look inside the cache folder. Minimum size of any box to keep it."
+      },
+      {
+        "label": "Suspicious Box Min Size",
+        "value": "40000",
+        "help": "Minimum size of a box with \"unknown\" language to keep it. This language is typically assigned to logos and other badly behaved text elements."
+      },
+      {
+        "label": "Box Overlap Threshold",
+        "value": "20.0",
+        "help": "The minimum overlap between two boxes to merge them. This percentage (0-100) means how much of the smaller box must be inside the larger box to be merged. A higher value will require a larger overlap to merge the boxes."
+      },
+      {
+        "label": "Ocr Enabled",
+        "value": "True",
+        "help": "Whether to use OCR to detect boxes that aren't worth cleaning, like ones that only contain numbers or symbols."
+      },
+      {
+        "label": "Remote OCR Attempts",
+        "value": "3",
+        "help": "Total attempts per Gemini or Z.AI request, including the first. Use 1 to disable automatic retries."
+      },
+      {
+        "label": "Read Furigana",
+        "value": "True",
+        "help": "Read small Japanese pronunciation guides in MangaOCR, Hayai, OneOCR, Gemini and Z.AI. Turn this off for the primary text. PaddleOCR has no dedicated furigana mode."
+      },
+      {
+        "label": "Furigana Format",
+        "value": "Parentheses",
+        "help": "Choose kanji followed by furigana in parentheses, or inline readings without parentheses. Applies when Read Furigana is enabled and the engine supplies an aligned reading."
+      },
+      {
+        "label": "Bubble Sorter",
+        "value": "Legacy",
+        "help": "ReaderNet orders existing manga boxes by panel. It runs locally and downloads its models the first time it is used. Comic, Manhwa and tall Auto pages keep their regular order."
+      },
+      {
+        "label": "Reading Order",
+        "value": "auto",
+        "help": "Defines the reading order for processing and sorting text boxes on the entire page, not individual text blocks. This global setting influences how text boxes are ordered and presented for further processing. - auto: Detects the reading order based on the detected language of each text block within the page. - manga: Right-to-left, top-to-bottom order. Suitable for Japanese manga. - comic: Left-to-right, top-to-bottom order. Suitable for Western comics and texts. Choose based on the predominant layout of your content."
+      },
+      {
+        "label": "Ocr Max Size",
+        "value": "3000",
+        "help": "Maximum size of a box to perform OCR on. These useless boxes are usually small, and OCR is slow, so use this as a cutoff."
+      },
+      {
+        "label": "Ocr Blacklist Pattern",
+        "value": "[\uff5e\uff0e\u30fc\uff01\uff1f\uff10-\uff19]*",
+        "help": "Regex pattern to match against OCR results. Anything matching this pattern is discarded. Note that the OCR model returns full-width characters, so this pattern should match them."
+      },
+      {
+        "label": "Ocr Strict Language",
+        "value": "False",
+        "help": "The OCR model can only handle Japanese and English text, so when strict is enabled, it will discard boxes that it isn't confident are Japanese or English. Sometimes, numbers or other symbols will lower its confidence, resulting in the detected language being unknown. If strict is disabled, those will not be discarded. Anything that is confidently recognized as a different language will be discarded regardless of this setting."
+      },
+      {
+        "label": "Box Padding Initial",
+        "value": "2",
+        "help": "Padding to add to each side of a box. This is added to the initial boxes created by the text detector AI. These boxes are visualized in green with the --cache-masks flag."
+      },
+      {
+        "label": "Box Right Padding Initial",
+        "value": "3",
+        "help": "Padding to add to the right side of a box. This extension helps to cover rubytext that floats off to the right of vertical text."
+      },
+      {
+        "label": "Box Padding Extended",
+        "value": "5",
+        "help": "Padding to add to each side of a box. This is added to an extended set of boxes, used to cut out false positives by the text detector AI's mask. These boxes are visualized in purple with the --cache-masks flag."
+      },
+      {
+        "label": "Box Right Padding Extended",
+        "value": "5",
+        "help": "Padding to add to the right side of a box. This extension helps to cover rubytext that floats off to the right of vertical text."
+      },
+      {
+        "label": "Box Reference Padding",
+        "value": "20",
+        "help": "Padding to add to each side of a box. This is added to the reference boxes used to sample the original image while analyzing what mask to use. These boxes are visualized in blue with the --cache-masks flag."
+      }
+    ]
+  },
+  {
+    "name": "Masker",
+    "fields": [
+      {
+        "label": "Mask Growth Step Pixels",
+        "value": "2",
+        "help": "Number of pixels to grow the mask by each step. This bulks up the outline of the mask, so smaller values will be more accurate but slower."
+      },
+      {
+        "label": "Mask Growth Steps",
+        "value": "11",
+        "help": "Number of steps to grow the mask by. A higher number will make more and larger masks, ultimately limited by the reference box size."
+      },
+      {
+        "label": "Min Mask Thickness",
+        "value": "4",
+        "help": "Minimum thickness of a mask. This is like the first mask's growth step, the remaining will follow mask_growth_step_pixels.  This way, you can have a small step size for accuracy, but still prevent very thin masks that might be used to clean text only surrounded by an outline, when inpainting would've been the better choice."
+      },
+      {
+        "label": "Off White Max Threshold",
+        "value": "240",
+        "help": "Maximum threshold for a pixel to be considered off-white. The median color along the edge of a mask may not be pure white, so to prevent slight off-white tones on a pure-white background, anything lighter than this threshold value will be rounded up to pure white."
+      },
+      {
+        "label": "Mask Max Standard Deviation",
+        "value": "15.0",
+        "help": "The standard deviation of a mask represents the variation in color along the edge of the mask. For this, only the single line of pixels along the outer edge of a mask is sampled from the original image. A low deviation means that the mask sits in a solid color, which means it doesn't intersect any text or other objects. The maximum standard deviation of a mask to consider. A high value here means a higher tolerance for the mask intersecting text or other objects, which isn't a good mask, as it will require inpainting anyway. Setting this to 0 will only allow perfect masks, which is recommended for very high resolution images."
+      },
+      {
+        "label": "Mask Improvement Threshold",
+        "value": "0.1",
+        "help": "Minimum improvement in standard deviation of the mask to continue growing it. Setting a higher value here requires a higher improvement to consider a larger mask, to give a preference to smaller masks."
+      },
+      {
+        "label": "Mask Selection Fast",
+        "value": "False",
+        "help": "Whether to use the fast mask selection algorithm. When true, the mask selection algorithm will pick the first perfect mask, if one is found early. This is faster, but may not find the best mask, if a slightly bigger one would have been better."
+      },
+      {
+        "label": "Restore Screentones",
+        "value": "False",
+        "help": "Try copying nearby pixels with the same repeating pattern before using the regular mask fill."
+      },
+      {
+        "label": "Debug Mask Color",
+        "value": "108,30,240,127",
+        "help": "Color to use for the debug mask. This is a tuple of RGBA values."
+      }
+    ]
+  },
+  {
+    "name": "Denoiser",
+    "fields": [
+      {
+        "label": "Denoising Enabled",
+        "value": "True",
+        "help": "When a bit of text is hard to mask off, the cleaning step likely had to choose a small mask, which leaves a lot of jpeg-artifacts behind, if they were around the text. This means that the color of pixels around the edge of a mask isn't uniform, which is quantified as a standard deviation. The denoiser can target masks with a minimum standard deviation and denoise the area right around the mask. This preserves details in the rest of the image, but removes artifacts right around where the text used to be. Since this is an optional step and may even be superfluous for high-resolution images that don't suffer from jpeg-artifacts, it can be disabled here. Set to False to disable denoising."
+      },
+      {
+        "label": "Noise Min Standard Deviation",
+        "value": "0.25",
+        "help": "The minimum standard deviation of colors around the edge of a given mask to perform denoising on the region around the mask."
+      },
+      {
+        "label": "Noise Outline Size",
+        "value": "5",
+        "help": "Note: If inpainting is enabled, the inpainting min std deviation will act as a maximum for this, after which this mask is handed off to the inpainter. The thickness of an outline to denoise around a mask."
+      },
+      {
+        "label": "Noise Fade Radius",
+        "value": "1",
+        "help": "Fade the edges of the denoised cover mask by this amount to smoothly blend the denoised parts into the rest of the image."
+      },
+      {
+        "label": "Colored Images",
+        "value": "False",
+        "help": "Set to True to support colored images."
+      },
+      {
+        "label": "Filter Strength",
+        "value": "10",
+        "help": "How strongly to denoise the image. Higher values mean more denoising."
+      },
+      {
+        "label": "Color Filter Strength",
+        "value": "10",
+        "help": "How strongly to denoise the color channels, as opposed to lightness. Higher values mean more denoising."
+      },
+      {
+        "label": "Template Window Size",
+        "value": "7",
+        "help": "Size in pixels of the template patch that is used to compute weights. Should be odd."
+      },
+      {
+        "label": "Search Window Size",
+        "value": "21",
+        "help": "Size in pixels of the window that is used to compute weighted average for given pixel. Should be odd."
+      }
+    ]
+  },
+  {
+    "name": "Inpainter",
+    "fields": [
+      {
+        "label": "Cloudflare Reconstruction Enabled",
+        "value": "False",
+        "help": "Send difficult crops to FLUX.2 Klein 4B using the Workers AI daily free allocation. Uses local cleaning for remaining regions after an HTTP 429."
+      },
+      {
+        "label": "Cloudflare Account ID",
+        "value": "",
+        "help": "Account ID shown in Cloudflare Workers AI."
+      },
+      {
+        "label": "Cloudflare Workers AI Token",
+        "value": "",
+        "help": "Save a Workers AI API token encrypted for this Windows account."
+      },
+      {
+        "label": "Inpainting Min Std Dev",
+        "value": "15.0",
+        "help": "The minimum standard deviation of colors around the edge of a given mask to perform inpainting on the region around the mask."
+      },
+      {
+        "label": "Inpainting Max Mask Radius",
+        "value": "6",
+        "help": "Largest starting mask radius eligible for Cloudflare."
+      },
+      {
+        "label": "Min Inpainting Radius",
+        "value": "5",
+        "help": "The minimum radius around a mask to inpaint. This is added to the optimal mask size to ensure that the inpainting covers the entire mask."
+      },
+      {
+        "label": "Inpainting Radius Multiplier",
+        "value": "0.1",
+        "help": "For masks that proved far harder to clean, meaning they had a high standard deviation, increase the radius of the inpainting to cover more of the mask. This is additional margin is added to the min inpainting radius and is calculated as: inpainting radius multiplier times mask standard deviation"
+      },
+      {
+        "label": "Max Inpainting Radius",
+        "value": "20",
+        "help": "The maximum radius around a mask to inpaint. This limits the size the inpainting can grow to, to prevent it from covering too much of the image, if a large radius multiplier is used."
+      },
+      {
+        "label": "Inpainting Isolation Radius",
+        "value": "5",
+        "help": "Extra surrounding pixels included as context for Cloudflare. Only the masked pixels are replaced in the output."
+      }
+    ]
+  }
+]
